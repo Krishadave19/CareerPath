@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#f3f6f8] text-slate-800 antialiased selection:bg-teal-500/20 selection:text-teal-800 dark:bg-[#06090e] dark:text-slate-100 dark:selection:bg-violet-400/25 dark:selection:text-violet-200;
+    font-family: "DM Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Space Grotesk", "DM Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  option {
+    color: #0f172a;
+    background: #ffffff;
+  }
+}
+
+@layer components {
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  /* Subtle Teal + Violet architectural grid */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(20, 184, 166, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(139, 92, 246, 0.08) 1px, transparent 1px);
+    background-size: 46px 46px;
+  }
+  .dark .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(45, 212, 191, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(167, 139, 250, 0.07) 1px, transparent 1px);
+    background-size: 46px 46px;
+  }
+
+  /* Kinetic Emerald-Teal → Royal Iris gradient text */
+  .text-gradient {
+    background-size: 200% auto;
+    @apply animate-gradient-x bg-gradient-to-r from-emerald-600 via-teal-500 to-violet-600 bg-clip-text text-transparent dark:from-emerald-300 dark:via-teal-200 dark:to-violet-300;
+  }
+
+  .text-gradient-jade {
+    @apply bg-gradient-to-r from-violet-600 via-fuchsia-500 to-teal-500 bg-clip-text text-transparent dark:from-violet-300 dark:via-fuchsia-300 dark:to-teal-200;
+  }
+
+  /* True 3D extruded glass pill */
+  .glass-3d {
+    @apply border border-slate-300/80 bg-white/90 backdrop-blur-xl dark:border-white/[0.13] dark:bg-[#0d1520]/85;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.85) inset,
+      0 -2px 0 rgba(15, 23, 42, 0.07) inset,
+      0 12px 26px -12px rgba(15, 23, 42, 0.22);
+  }
+  .dark .glass-3d {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.16) inset,
+      0 -2px 0 rgba(0, 0, 0, 0.52) inset,
+      0 14px 32px -14px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Primary 3D glass card */
+  .glass {
+    @apply rounded-[22px] border border-slate-200/90 bg-white/90 backdrop-blur-xl transition-all duration-300 dark:border-teal-200/[0.1] dark:bg-[#0b1119]/85;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.95) inset,
+      0 -3px 0 rgba(148, 163, 184, 0.25) inset,
+      0 16px 36px -18px rgba(15, 23, 42, 0.14),
+      0 3px 8px rgba(15, 23, 42, 0.03);
+  }
+  .dark .glass {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.1) inset,
+      0 -3px 0 rgba(0, 0, 0, 0.5) inset,
+      0 24px 52px -22px rgba(0, 0, 0, 0.88),
+      0 0 0 1px rgba(45, 212, 191, 0.05);
+  }
+
+  .glass-strong {
+    @apply rounded-[24px] border border-slate-200 bg-white/95 backdrop-blur-2xl dark:border-violet-200/[0.15] dark:bg-[#0d1520]/[0.92];
+    box-shadow:
+      0 1.5px 0 rgba(255, 255, 255, 0.95) inset,
+      0 -4px 0 rgba(148, 163, 184, 0.28) inset,
+      0 26px 56px -22px rgba(15, 23, 42, 0.2);
+  }
+  .dark .glass-strong {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.16) inset,
+      0 -4px 0 rgba(0, 0, 0, 0.58) inset,
+      0 30px 68px -22px rgba(0, 0, 0, 0.92),
+      0 0 42px -18px rgba(139, 92, 246, 0.28);
+  }
+
+  .glass-hover {
+    @apply glass hover:border-teal-400/60 dark:hover:border-teal-300/45 dark:hover:bg-[#101927]/90;
+  }
+  .glass-hover:hover {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.25) inset,
+      0 -3px 0 rgba(20, 184, 166, 0.24) inset,
+      0 28px 56px -18px rgba(20, 184, 166, 0.22),
+      0 0 34px -14px rgba(139, 92, 246, 0.22);
+  }
+
+  /* Tactile 3D extruded buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold tracking-tight transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-br from-emerald-500 via-teal-500 to-violet-600 text-white hover:-translate-y-0.5 hover:brightness-110 active:translate-y-[2px];
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.35) inset,
+      0 4px 0 #0f766e,
+      0 12px 24px -8px rgba(20, 184, 166, 0.5);
+  }
+  .btn-primary:hover {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.45) inset,
+      0 5px 0 #0f766e,
+      0 18px 32px -8px rgba(20, 184, 166, 0.6);
+  }
+  .btn-primary:active {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.25) inset,
+      0 1px 0 #0f766e,
+      0 6px 14px -6px rgba(20, 184, 166, 0.4);
+  }
+
+  .btn-jade {
+    @apply btn bg-gradient-to-br from-violet-500 via-purple-500 to-fuchsia-500 text-white hover:-translate-y-0.5 hover:brightness-110 active:translate-y-[2px];
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.32) inset,
+      0 4px 0 #6d28d9,
+      0 12px 24px -8px rgba(139, 92, 246, 0.48);
+  }
+  .btn-jade:active {
+    box-shadow:
+      0 1px 0 #6d28d9,
+      0 6px 14px -6px rgba(139, 92, 246, 0.38);
+  }
+
+  .btn-ghost {
+    @apply btn border border-slate-300/90 bg-white/85 text-slate-700 hover:-translate-y-0.5 hover:border-teal-400/60 hover:text-teal-700 active:translate-y-[1px] dark:border-white/[0.14] dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-violet-300/45 dark:hover:bg-white/[0.09] dark:hover:text-violet-200;
+    box-shadow: 0 2px 0 rgba(15, 23, 42, 0.08);
+  }
+  .dark .btn-ghost {
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.48), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+  }
+
+  .btn-subtle {
+    @apply btn border border-violet-500/25 bg-violet-500/10 text-violet-700 hover:-translate-y-0.5 hover:bg-violet-500/20 dark:border-violet-400/30 dark:bg-violet-400/15 dark:text-violet-200 dark:hover:bg-violet-400/25;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-300/90 bg-white/95 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all focus:border-teal-500 focus:ring-4 focus:ring-teal-500/15 dark:border-white/[0.12] dark:bg-[#080d14]/90 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-violet-400/70 dark:focus:ring-violet-400/15;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-teal-500/25 bg-teal-500/10 px-2.5 py-0.5 text-xs font-semibold text-teal-700 dark:border-teal-300/25 dark:bg-teal-400/15 dark:text-teal-200;
+  }
+
+  .chip-neutral {
+    @apply inline-flex items-center gap-1 rounded-full border border-slate-300/80 bg-slate-100/90 px-2.5 py-0.5 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300;
+  }
+
+  .chip-amber {
+    @apply inline-flex items-center gap-1 rounded-full border border-violet-500/30 bg-violet-500/15 px-2.5 py-0.5 text-xs font-semibold text-violet-700 dark:border-violet-300/30 dark:text-violet-200;
+  }
+
+  .chip-emerald {
+    @apply inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-400/15 dark:text-emerald-200;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400;
+  }
+
+  .page-badge {
+    @apply inline-flex items-center gap-2 rounded-full border border-teal-500/25 bg-teal-500/10 px-3.5 py-1 text-xs font-bold text-teal-700 backdrop-blur dark:border-violet-300/25 dark:bg-violet-400/15 dark:text-violet-200;
+  }
+
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(20, 184, 166, 0.08) 25%,
+      rgba(139, 92, 246, 0.16) 50%,
+      rgba(20, 184, 166, 0.08) 75%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-[22px];
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-300 dark:bg-slate-800;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-teal-500 dark:bg-violet-600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
